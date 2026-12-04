@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Навчання BAZIUK</title>
+<meta name="theme-color" content="#15181e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BAZIUK">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: workshop trainer — direct, calm, step by step
+   IDEA: the BAZIUK training video itself — dark stage, gold step labels, red warnings, green "як діяти"
+   PICTURE: video posters as lesson tiles; a big gold progress rail
+   COLOUR and TYPE: night #15181e, gold #C9A45C, green #3ee06a, red #d8282f; Inter 600–900
+   LAYOUT: crumbs → section hero → lesson list; lesson = text, video, test in one column */
+:root{color-scheme:dark;--bg:#15181e;--pan:#1e2229;--pan2:#252a33;--ln:#343a45;--ink:#f2f3f5;--mut:#a7acb5;--gold:#C9A45C;--gr:#3ee06a;--grd:#13251a;--red:#d8282f;--rdd:#2a1416}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;
+ background-image:radial-gradient(ellipse at 50% 0%,#232833 0%,transparent 60%),repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 2px,transparent 2px 38px),repeating-linear-gradient(-45deg,rgba(255,255,255,.025) 0 2px,transparent 2px 38px)}
+a{color:inherit}
+.top{position:sticky;top:0;padding-top:env(safe-area-inset-top);z-index:5;background:rgba(21,24,30,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+.topin{max-width:1000px;margin:auto;padding:14px max(4vw,16px);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.brand{font-weight:900;letter-spacing:.5px;text-decoration:none}.brand b{color:var(--gold)}
+.crumbs{display:flex;gap:6px;flex-wrap:wrap;color:var(--mut);font-size:14px;font-weight:600}
+.crumbs a{text-decoration:none;color:var(--mut)}.crumbs a:hover{color:var(--gold)}.crumbs span.sep{opacity:.5}
+main{max-width:1000px;margin:auto;padding:clamp(24px,4vw,48px) max(4vw,16px) 80px}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0 0 14px;font-weight:900;text-wrap:balance}
+h2{font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 14px;font-weight:800}
+h3{font-size:19px;margin:0 0 10px;font-weight:800}
+.lead{color:#c8ccd3;font-size:18px;max-width:62ch;margin:0 0 28px}
+.k{color:var(--gold);font-weight:800;font-size:15px;margin-bottom:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.card{display:block;text-decoration:none;background:var(--pan);border:2px solid var(--ln);border-radius:20px;padding:22px;transition:border-color .2s,transform .2s}
+a.card:hover,a.card:focus-visible{border-color:var(--gold);transform:translateY(-2px);outline:none}
+.card.off{opacity:.45}
+.card .big{font-size:24px;font-weight:900;margin:6px 0 4px}.card p{margin:0;color:var(--mut)}
+.bar{height:10px;border-radius:6px;background:#3a3f49;overflow:hidden;margin:10px 0 6px}.bar i{display:block;height:100%;background:var(--gold);border-radius:6px}
+.grp{margin:34px 0 14px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.grp h2{margin:0}.grp span{color:var(--mut);font-weight:600}
+.ls{display:grid;gap:12px}
+.li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:16px;align-items:center;text-decoration:none;background:var(--pan);border:2px solid var(--ln);border-radius:18px;padding:12px 16px 12px 12px}
+a.li:hover,a.li:focus-visible{border-color:var(--gold);outline:none}
+.li img{width:64px;height:96px;object-fit:cover;border-radius:10px;background:#111}
+.li .n{color:var(--gold);font-weight:800;font-size:14px}.li .tt{font-weight:800;font-size:18px;line-height:1.25}.li .dd{color:var(--mut);font-size:14px}
+.st{font-size:13px;font-weight:800;padding:6px 12px;border-radius:20px;white-space:nowrap}
+.st.ok{background:var(--grd);color:var(--gr);border:1px solid #2fbf55}.st.go{background:#2a2414;color:var(--gold);border:1px solid #6b5628}.st.lock{background:#22252b;color:#7d838d;border:1px solid var(--ln)}
+.li.locked{opacity:.5;cursor:not-allowed}
+.sec{background:var(--pan);border:1px solid var(--ln);border-radius:20px;padding:clamp(18px,3vw,28px);margin-bottom:18px}
+.sec ol,.sec ul{margin:0;padding-left:1.4em}.sec li{margin:6px 0}.sec li::marker{color:var(--gold);font-weight:800}
+.sec p{margin:0 0 10px}
+.note{margin-top:14px;background:var(--grd);border:2px solid #2fbf55;border-radius:14px;padding:12px 16px;font-weight:700}
+.warn{margin-top:14px;background:var(--rdd);border:2px solid var(--red);border-radius:14px;padding:12px 16px;font-weight:700}
+.haz{display:grid;gap:12px}
+.hz{border:1px solid var(--ln);border-radius:16px;padding:14px;background:var(--pan2)}
+.hz h3{margin-bottom:8px}
+.hz .d,.hz .f{border-radius:12px;padding:10px 14px;font-weight:600;font-size:15px}
+.hz .d{background:var(--rdd);border:1px solid #6a2226;margin-bottom:8px}.hz .f{background:var(--grd);border:1px solid #23683a}
+.hz .d b{color:#ff8a8a}.hz .f b{color:#7fe39a}
+.hz b{display:block;font-size:12px;font-weight:900;letter-spacing:.5px}
+.step{display:flex;gap:10px;align-items:center;margin:34px 0 16px}
+.step i{font-style:normal;width:38px;height:38px;border-radius:50%;background:var(--gold);color:#111;font-weight:900;display:grid;place-items:center;flex:none}
+.step h2{margin:0}
+.vid{display:flex;justify-content:center;background:#0e1014;border:1px solid var(--ln);border-radius:20px;padding:16px}
+.vid video{width:min(100%,420px);aspect-ratio:9/16;border-radius:14px;background:#000;display:block}
+.q{background:var(--pan);border:1px solid var(--ln);border-radius:18px;padding:18px;margin-bottom:12px}
+.q .qt{font-weight:800;margin-bottom:12px}.q .qn{color:var(--gold)}
+.opt{display:flex;gap:12px;align-items:center;min-height:48px;padding:10px 14px;border:2px solid var(--ln);border-radius:12px;margin:8px 0;cursor:pointer;font-weight:600;background:var(--pan2)}
+.opt input{width:20px;height:20px;accent-color:var(--gold);flex:none}
+.opt:hover{border-color:#6b5628}.opt:has(input:checked){border-color:var(--gold)}
+.opt.right{border-color:#2fbf55;background:var(--grd)}.opt.wrong{border-color:var(--red);background:var(--rdd)}
+.btn{font:inherit;font-weight:800;font-size:17px;min-height:48px;padding:12px 26px;border-radius:30px;border:0;background:var(--gold);color:#111;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.gh{background:transparent;color:var(--ink);border:2px solid var(--ln)}
+.btn:focus-visible,.opt:focus-within{outline:3px solid #fff;outline-offset:2px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.res{border-radius:18px;padding:20px;margin:16px 0;font-weight:700}
+.res.ok{background:var(--grd);border:2px solid #2fbf55}.res.no{background:var(--rdd);border:2px solid var(--red)}
+.res .sc{font-size:34px;font-weight:900}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center;margin-bottom:28px}
+.poster{display:flex;gap:10px;justify-content:center}.poster img{width:30%;max-width:140px;aspect-ratio:9/16;object-fit:cover;border-radius:14px;border:2px solid var(--ln)}
+.poster img:nth-child(2){transform:translateY(-14px);border-color:var(--gold)}
+.foot{color:#6f7580;font-size:13px;margin-top:40px}
+@media(max-width:640px){.hero{grid-template-columns:1fr}.li{grid-template-columns:48px minmax(0,1fr)}.li img{width:48px;height:72px}.li .st{grid-column:2;justify-self:start}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>
+.form{max-width:440px;display:grid;gap:14px}
+.form label{display:grid;gap:6px;font-weight:700;font-size:15px}
+.form input,.form select,.inp{font:inherit;font-size:16px;min-height:48px;padding:10px 14px;border-radius:12px;border:2px solid var(--ln);background:var(--pan2);color:var(--ink)}
+.form input:focus,.inp:focus{outline:none;border-color:var(--gold)}
+.tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.tab{font:inherit;font-weight:800;min-height:44px;padding:8px 18px;border-radius:24px;border:2px solid var(--ln);background:transparent;color:var(--mut);cursor:pointer}
+.tab.on{border-color:var(--gold);color:var(--ink);background:#2a2414}
+.err{color:#ff8a8a;font-weight:700;min-height:1.4em}
+.who{margin-left:auto;display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mut);font-weight:600}
+.who button{font:inherit;font-size:14px;font-weight:700;background:none;border:0;color:var(--gold);cursor:pointer;min-height:44px}
+.nav2{display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 22px}
+.vid{flex-direction:column;align-items:center;gap:14px}.vid iframe{width:min(100%,420px);aspect-ratio:9/16;border:0;border-radius:14px;background:#000}
+.empty{color:var(--mut);padding:30px;text-align:center}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;color:var(--mut);font-weight:700;padding:10px 8px;border-bottom:2px solid var(--ln);white-space:nowrap}
+.tbl td{padding:10px 8px;border-bottom:1px solid var(--ln);vertical-align:top}
+.tbl td.num{text-align:right;white-space:nowrap}
+.pill{font-size:12px;font-weight:800;padding:4px 10px;border-radius:14px;white-space:nowrap}
+.pill.ok{background:var(--grd);color:var(--gr)}.pill.no{background:var(--rdd);color:#ff8a8a}
+.errs{white-space:pre-line;color:#ffb3b3;font-size:13px;margin-top:6px}
+details summary{cursor:pointer;color:var(--gold);font-weight:700}
+.wr{background:var(--rdd);border:1px solid #6a2226;border-radius:12px;padding:10px 14px;margin:8px 0;font-weight:600}
+.wr span{color:#ff8a8a;display:block;font-size:14px}
+.spin{display:inline-block;width:22px;height:22px;border:3px solid var(--ln);border-top-color:var(--gold);border-radius:50%;animation:sp 1s linear infinite;vertical-align:middle;margin-right:10px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+@media(max-width:640px){.who span{display:none}}
+.insta{max-width:1000px;margin:12px auto 0;padding:14px 18px;border:2px solid var(--gold);border-radius:16px;background:#2a2414;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-inline:max(4vw,16px)}
+</style>
+</head><body>
+<header class="top"><div class="topin"><a class="brand" href="#" data-go="home"><b>BAZIUK</b> · Навчання</a><nav class="crumbs" id="cr"></nav><div class="who" id="who"></div></div></header>
+<div id="inst"></div><main id="app"><p><span class="spin"></span>Завантаження…</p></main>
+<script>
+{
+const $=s=>document.querySelector(s), app=$('#app');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const API_URL='https://script.google.com/macros/s/AKfycbxG8TMauzE84BMxUPkgYOrMhrj6ZML_bUgYeIizt4HLs_u9aMgHQ2tYrMyro2ozHcTGWw/exec';
+const api=async(fn,...args)=>{let r;try{r=await fetch(API_URL,{method:'POST',body:JSON.stringify({fn,args}),credentials:'omit'})}catch(e){throw new Error('Немає зв’язку. Перевірте інтернет і спробуйте ще раз')}
+ const j=await r.json().catch(()=>({ok:false,error:'Сервер не відповів. Спробуйте ще раз'}));if(!j.ok)throw new Error(String(j.error||'Помилка').replace(/^Exception:\s*/,''));return j.data};
+const GN={s:'Безпека',i:'Лазер внутрішнього гравіювання',e:'Лазер зовнішнього гравіювання'};
+let tok=null,S=null;
+const can=k=>!!(S&&S.can&&S.can.indexOf(k)>=0);
+try{tok=localStorage.getItem('bz-tok')}catch(e){}
+const setTok=t=>{tok=t;try{t?localStorage.setItem('bz-tok',t):localStorage.removeItem('bz-tok')}catch(e){}};
+const busy=(m='Завантаження…')=>app.innerHTML=`<p><span class="spin"></span>${esc(m)}</p>`;
+const done=id=>!!(S.progress[id]&&S.progress[id].ok), open=id=>id==1||done(id-1);
+const nDone=()=>S.lessons.filter(l=>done(l.id)).length;
+function crumbs(a){$('#cr').innerHTML=a.map((x,i)=>(i?'<span class="sep">›</span>':'')+(x[1]?`<a href="#" data-go="${x[1]}">${esc(x[0])}</a>`:`<span>${esc(x[0])}</span>`)).join('')}
+function who(){$('#who').innerHTML=S?`<span>${esc(S.user.name)}${S.user.role!='стажер'?' · '+esc(S.user.role):''}</span><button data-go="mine">Мої результати</button>${can('journal')?'<button data-go="mentor">Журнал</button>':''}${can('roles')?'<button data-go="roles">Ролі</button>':''}<button data-go="logout">Вийти</button>`:''}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();go(a.dataset.go)});
+function go(v){window.scrollTo(0,0);
+ if(v=='logout'){setTok(null);S=null;who();return auth()}
+ if(!S)return auth();
+ if(v=='mentor')return can('journal')?mentor():home();if(v=='roles')return can('roles')?roles():home();
+ if(v=='home')return home();if(v=='production')return prod();if(v=='engraving')return eng();if(v=='mine')return mine();
+ if(v.startsWith('lesson-'))return lesson(+v.slice(7));home()}
+async function boot(){if(!tok){who();return auth()}busy();try{S=await api('apiState',tok);who();home()}catch(e){setTok(null);S=null;who();auth(e.message)}}
+
+/* ---- вхід / реєстрація ---- */
+function auth(msg,mode='login'){crumbs([['Навчання BAZIUK']]);
+ app.innerHTML=`<div class="hero" style="grid-template-columns:1fr"><div><div class="k">BAZIUK Family Gold Masters</div><h1>Навчання BAZIUK</h1><p class="lead">Покрокові уроки: інструкція, відеоурок і тест. Щоб почати, зареєструйся або увійди.</p></div></div>
+ <div class="tabs"><button class="tab ${mode=='login'?'on':''}" id="tl">Вхід</button><button class="tab ${mode=='reg'?'on':''}" id="tr">Реєстрація</button></div>
+ <form class="form" id="af">${mode=='reg'?`<label>Прізвище та ім’я<input name="name" autocomplete="name" required></label>
+ <label>Відділ<select name="dept"><option>Відділ гравіювання</option></select></label>`:''}
+ <label>Телефон<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0XX XXX XX XX" required></label>
+ <label>PIN — 4 цифри${mode=='reg'?' (придумай і запам’ятай)':''}<input name="pin" type="password" inputmode="numeric" maxlength="4" pattern="\\d{4}" required></label>
+ <div class="err" id="ae">${esc(msg||'')}</div><button class="btn" type="submit">${mode=='reg'?'Зареєструватися':'Увійти'}</button></form>`;
+ $('#tl').onclick=()=>auth('','login');$('#tr').onclick=()=>auth('','reg');
+ $('#af').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),b=e.target.querySelector('button');b.disabled=true;$('#ae').textContent='';
+  try{const t=mode=='reg'?await api('apiRegister',f.get('name'),f.get('phone'),f.get('dept'),f.get('pin')):await api('apiLogin',f.get('phone'),f.get('pin'));setTok(t);await boot()}
+  catch(er){$('#ae').textContent=er.message;b.disabled=false}}}
+
+/* ---- навігація ---- */
+function home(){crumbs([['Навчання BAZIUK'],['Виробництво','production']]);
+ app.innerHTML=`<div class="k">Вітаємо, ${esc(S.user.name)}</div><h1>Навчання BAZIUK</h1><p class="lead">Обери напрям — і проходь уроки по черзі.</p>
+ <div class="cards"><a class="card" href="#" data-go="production"><div class="k">Напрям</div><div class="big">Виробництво</div><p>Навчання для відділів ювелірного виробництва</p></a></div>`}
+function prod(){crumbs([['Навчання BAZIUK','home'],['Виробництво']]);const n=nDone(),L=S.lessons.length;
+ app.innerHTML=`<div class="k">Виробництво</div><h1>Відділи</h1><p class="lead">Обери свій відділ. Нові відділи з’являтимуться тут.</p>
+ <div class="cards"><a class="card" href="#" data-go="engraving"><div class="k">${L} уроків</div><div class="big">Відділ гравіювання</div><p>Лазери внутрішнього і зовнішнього гравіювання</p><div class="bar"><i style="width:${n/L*100}%"></i></div><p>Пройдено ${n} з ${L}</p></a></div>`}
+function eng(){crumbs([['Навчання BAZIUK','home'],['Виробництво','production'],['Відділ гравіювання']]);
+ const L=S.lessons,n=nDone();let h=`<div class="k">Виробництво · відділ гравіювання</div><h1>Відділ гравіювання</h1><p class="lead">Уроки відкриваються по черзі: щоб перейти до наступного, склади тест попереднього (від ${Math.round(S.pass*100)}% правильних). Перший урок — техніка безпеки.</p>
+ <div class="bar" style="height:14px"><i style="width:${n/L.length*100}%"></i></div><p style="color:var(--mut);margin:0">Пройдено <b style="color:var(--ink)">${n}</b> з ${L.length} уроків</p>`;
+ let g='';L.forEach((l,k)=>{if(l.g!=g){g=l.g;const c=L.filter(x=>x.g==g);h+=`<div class="grp"><h2>${GN[g]}</h2><span>${c.length>1?`уроки ${c[0].id}–${c[c.length-1].id}`:`урок ${c[0].id}`}</span></div><div class="ls">`}
+  const o=open(l.id),d=done(l.id),p=S.progress[l.id];
+  h+=`<${o?'a href="#" data-go="lesson-'+l.id+'"':'div aria-disabled="true"'} class="li${o?'':' locked'}" style="grid-template-columns:minmax(0,1fr) auto"><div><div class="n">Урок ${l.id}</div><div class="tt">${esc(l.t)}</div><div class="dd">${esc(l.d)}</div></div><span class="st ${d?'ok':o?'go':'lock'}">${d?`Складено · ${p.best}/${p.n}`:o?(p?`Спроб: ${p.tries}`:'Почати'):'Закрито'}</span></${o?'a':'div'}>`;
+  if(!L[k+1]||L[k+1].g!=g)h+='</div>'});
+ app.innerHTML=h}
+function sec(s){let h='<div class="sec">'+(s.h?`<h3>${esc(s.h)}</h3>`:'');
+ if(s.p)h+=`<p>${esc(s.p)}</p>`;if(s.ol)h+='<ol>'+s.ol.map(x=>`<li>${esc(x)}</li>`).join('')+'</ol>';if(s.ul)h+='<ul>'+s.ul.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>';
+ if(s.haz)h+='<div class="haz">'+s.haz.map(([t,d,f],i)=>`<div class="hz"><h3>${i+1}. ${esc(t)}</h3><div class="d"><b>НЕБЕЗПЕКА</b>${esc(d)}</div><div class="f"><b>ЯК ДІЯТИ</b>${esc(f)}</div></div>`).join('')+'</div>';
+ if(s.note)h+=`<div class="note">${esc(s.note)}</div>`;if(s.warn)h+=`<div class="warn">⚠ ${esc(s.warn)}</div>`;return h+'</div>'}
+function lesson(id){const l=S.lessons.find(x=>x.id==id);if(!l)return eng();
+ crumbs([['Навчання BAZIUK','home'],['Виробництво','production'],['Відділ гравіювання','engraving'],['Урок '+l.id]]);
+ if(!open(id)){app.innerHTML=`<h1>Урок ${l.id} ще закритий</h1><p class="lead">Спершу склади тест уроку ${l.id-1}.</p><a class="btn" href="#" data-go="lesson-${l.id-1}">До уроку ${l.id-1}</a>`;return}
+ api('apiOpenLesson',tok,id).catch(()=>{});
+ const p=S.progress[id],vid=S.videos[id];
+ app.innerHTML=`<div class="k">Урок ${l.id} з ${S.lessons.length} · ${GN[l.g]}</div><h1>${esc(l.t)}</h1><p class="lead">${esc(l.d)}</p>
+ ${p&&p.ok?`<div class="note" style="margin:0 0 20px">Тест складено: найкращий результат ${p.best} з ${p.n}</div>`:''}
+ <div class="step"><i>1</i><h2>Інструкція</h2></div>${l.s.map(sec).join('')}
+ <div class="step"><i>2</i><h2>Відеоурок</h2></div><div class="vid" id="vbox">${vid?'<p class="empty"><span class="spin"></span>Завантаження відео…</p>':'<p class="empty">Відео до цього уроку ще не додано.</p>'}</div>
+ <div class="step"><i>3</i><h2>Тест · ${l.nq} питань</h2></div><p style="color:var(--mut);margin-top:-6px">Одна правильна відповідь у кожному питанні. Щоб скласти — від ${Math.ceil(l.nq*S.pass)} правильних. Час тесту рахується від натискання «Почати тест».</p>
+ <div id="tz"><button class="btn" id="st">Почати тест</button></div>`;
+ $('#st').onclick=()=>test(l);
+ if(vid)video(l.id)}
+async function test(l){const z=$('#tz');z.innerHTML='<p><span class="spin"></span>Готуємо питання…</p>';
+ let T;try{T=await api('apiStartTest',tok,l.id)}catch(e){z.innerHTML=`<div class="res no">${esc(e.message)}</div>`;return}
+ z.innerHTML=`<form id="qf">${T.questions.map((x,i)=>`<fieldset class="q" style="margin:0 0 12px"><legend class="qt"><span class="qn">${i+1}.</span> ${esc(x.q)}</legend>${x.o.map((o,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}">${esc(o)}</label>`).join('')}</fieldset>`).join('')}
+ <div id="rs"></div><button class="btn" type="submit">Здати тест</button></form>`;
+ $('#qf').onsubmit=async e=>{e.preventDefault();const f=e.target,ans=T.questions.map((_,i)=>{const c=f.querySelector(`input[name=q${i}]:checked`);return c?+c.value:null});
+  const miss=ans.filter(a=>a==null).length;if(miss){$('#rs').innerHTML=`<div class="res no">Дай відповідь на всі питання (без відповіді: ${miss}).</div>`;return}
+  const b=f.querySelector('button[type=submit]');b.disabled=true;b.textContent='Перевіряємо…';
+  let R;try{R=await api('apiSubmit',tok,T.attempt,ans)}catch(er){$('#rs').innerHTML=`<div class="res no">${esc(er.message)}</div>`;b.disabled=false;b.textContent='Здати тест';return}
+  f.querySelectorAll('input').forEach(i=>i.disabled=true);b.remove();
+  const wn=new Set(R.wrong.map(w=>w.n-1));f.querySelectorAll('fieldset').forEach((fs,i)=>{const c=fs.querySelector('input:checked');if(c)c.parentElement.classList.add(wn.has(i)?'wrong':'right')});
+  try{S=await api('apiState',tok)}catch(er){}
+  const nx=S.lessons.find(x=>x.id==l.id+1);
+  $('#rs').innerHTML=`<div class="res ${R.ok?'ok':'no'}"><div class="sc">${R.score} з ${R.n}</div>${R.ok?'Тест складено!'+(nx?' Наступний урок відкрито.':' Ти пройшов усі уроки відділу.'):'Тест не складено. Перечитай інструкцію, переглянь відео і спробуй ще раз.'}
+  <p style="font-weight:600;color:var(--mut);margin:8px 0 0">Спроба ${R.tries} · час тесту ${esc(R.dur)} · результат надіслано наставнику</p></div>
+  ${R.wrong.length?`<h3>Питання з помилкою — повтори ці теми:</h3>${R.wrong.map(w=>`<div class="wr">${w.n}. ${esc(w.q)}<span>Твоя відповідь: ${esc(w.chosen)}</span></div>`).join('')}`:''}
+  <div class="row" style="margin-top:14px">${R.ok&&nx?`<a class="btn" href="#" data-go="lesson-${nx.id}">Урок ${nx.id}: ${esc(nx.t)} →</a>`:''}<a class="btn gh" href="#" data-go="lesson-${l.id}">${R.ok?'До уроку':'Пройти ще раз'}</a><a class="btn gh" href="#" data-go="engraving">Усі уроки</a></div>`;
+  $('#rs').scrollIntoView({behavior:'smooth',block:'start'})}}
+
+/* ---- відео: сервер віддає файл, телефон грає його як звичайне відео (працює і на iPhone) ---- */
+const VC={};
+async function video(id){const box=$('#vbox');try{
+ if(!VC[id]){const b64=await api('apiVideo',tok,id);const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);VC[id]=URL.createObjectURL(new Blob([u],{type:'video/mp4'}))}
+ if(box&&document.body.contains(box))box.innerHTML=`<video controls playsinline preload="auto" src="${VC[id]}" title="Відеоурок ${id}"></video>`}
+ catch(e){if(box)box.innerHTML=`<p class="empty">Не вдалося завантажити відео: ${esc(e.message)}. Оновіть сторінку.</p>`}}
+
+/* ---- мої результати ---- */
+async function mine(){crumbs([['Навчання BAZIUK','home'],['Мої результати']]);busy();
+ let R;try{R=await api('apiMyResults',tok)}catch(e){app.innerHTML=`<div class="res no">${esc(e.message)}</div>`;return}
+ app.innerHTML=`<h1>Мої результати</h1><p class="lead">Усі твої спроби тестів. Результати зберігаються на сервері — змінити їх не можна.</p>
+ ${R.length?`<div class="scroll"><table class="tbl"><thead><tr><th>Дата</th><th>Урок</th><th class="num">Бал</th><th>Результат</th><th>Час</th></tr></thead><tbody>${R.map(r=>`<tr><td>${esc(r.d)}</td><td>${esc(r.l)}. ${esc(r.t)}</td><td class="num">${esc(r.s)} / ${esc(r.n)}</td><td><span class="pill ${r.ok?'ok':'no'}">${r.ok?'Складено':'Не складено'}</span></td><td>${esc(r.dur)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">Ще немає жодного тесту.</p>'}`}
+
+/* ---- журнал наставника ---- */
+async function mentor(){crumbs([['Навчання BAZIUK','home'],['Журнал']]);
+ busy();let M;try{M=await api('apiMentor',tok)}catch(e){app.innerHTML=`<div class="res no">${esc(e.message)}</div>`;return}
+ const names=[...new Set(M.rows.map(r=>r.name))].sort();
+ app.innerHTML=`<h1>Журнал результатів</h1><p class="lead">${esc(M.scope)} · стажерів: ${M.users.length} · спроб тестів: ${M.rows.length}</p>
+ <h2>Стажери</h2><div class="scroll"><table class="tbl"><thead><tr><th>ПІБ</th><th>Відділ</th><th>Телефон</th><th>Зареєстровано</th><th class="num">Пройдено</th><th class="num">Спроб</th></tr></thead><tbody>
+ ${M.users.map(u=>`<tr><td>${esc(u.name)}</td><td>${esc(u.dept)}</td><td>${esc(u.phone)}</td><td>${esc(u.reg)}</td><td class="num">${u.done} / ${M.total}</td><td class="num">${u.tries}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">Ще ніхто не зареєструвався</td></tr>'}</tbody></table></div>
+ <h2 style="margin-top:34px">Результати тестів</h2><div class="filters"><select class="inp" id="fn"><option value="">Усі стажери</option>${names.map(n=>`<option>${esc(n)}</option>`).join('')}</select>
+ <select class="inp" id="fr"><option value="">Усі результати</option><option value="no">Лише не складені</option><option value="err">Лише з помилками</option></select><button class="btn gh" id="rf">Оновити</button></div><div id="mt"></div>`;
+ const draw=()=>{const n=$('#fn').value,r=$('#fr').value;const rows=M.rows.filter(x=>(!n||x.name==n)&&(!r||(r=='no'?!x.ok:x.err&&x.err!='—')));
+  $('#mt').innerHTML=rows.length?`<div class="scroll"><table class="tbl"><thead><tr><th>Здано</th><th>Стажер</th><th>Урок</th><th class="num">Бал</th><th>Результат</th><th class="num">Спроба</th><th>Час тесту</th><th>На що звернути увагу</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(x.d)}</td><td>${esc(x.name)}</td><td>${esc(x.l)}. ${esc(x.t)}</td><td class="num">${esc(x.s)} / ${esc(x.n)}</td><td><span class="pill ${x.ok?'ok':'no'}">${x.ok?'Складено':'Не складено'}</span></td><td class="num">${esc(x.tr)}</td><td>${esc(x.dur)}<div style="color:var(--mut);font-size:12px">почато ${esc(x.t0)}</div></td><td>${x.err&&x.err!='—'?`<details><summary>Помилок: ${x.err.split('\n').length}</summary><div class="errs">${esc(x.err)}</div></details>`:'<span style="color:var(--gr)">без помилок</span>'}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">Немає записів.</p>'};
+ $('#fn').onchange=draw;$('#fr').onchange=draw;$('#rf').onclick=()=>mentor();draw()}
+
+/* ---- ролі (лише адмін) ---- */
+async function roles(){crumbs([['Навчання BAZIUK','home'],['Ролі']]);busy();
+ let P;try{P=await api('apiPeople',tok)}catch(e){app.innerHTML=`<div class="res no">${esc(e.message)}</div>`;return}
+ app.innerHTML=`<h1>Ролі</h1><p class="lead">Хто що бачить: <b>стажер</b> — уроки і свої результати; <b>наставник</b> — журнал свого відділу; <b>керівник</b> — журнал усіх відділів; <b>адмін</b> — усе і ця сторінка.</p>
+ <input class="inp" id="rq" placeholder="Пошук за ПІБ або телефоном" style="width:min(100%,420px);margin-bottom:12px">
+ <div class="scroll"><table class="tbl"><thead><tr><th>ПІБ</th><th>Телефон</th><th>Відділ</th><th>Роль</th></tr></thead><tbody id="rb"></tbody></table></div><div class="err" id="re"></div>`;
+ const draw=()=>{const q=$('#rq').value.trim().toLowerCase();
+  $('#rb').innerHTML=P.people.filter(p=>!q||(p.name+' '+p.phone).toLowerCase().includes(q)).map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.phone)}</td><td>${esc(p.dept)}</td><td><select class="inp" data-id="${esc(p.id)}" aria-label="Роль ${esc(p.name)}">${P.roles.map(r=>`<option${r==p.role?' selected':''}>${esc(r)}</option>`).join('')}</select></td></tr>`).join('')||'<tr><td colspan="4" class="empty">Нікого не знайдено</td></tr>'};
+ $('#rq').oninput=draw;draw();
+ $('#rb').addEventListener('change',async e=>{const sel=e.target.closest('select');if(!sel)return;const p=P.people.find(x=>x.id==sel.dataset.id),old=p.role;sel.disabled=true;$('#re').textContent='';
+  try{await api('apiSetRole',tok,p.id,sel.value);p.role=sel.value;$('#re').style.color='var(--gr)';$('#re').textContent='Збережено: '+p.name+' — '+p.role}
+  catch(er){sel.value=old;$('#re').style.color='';$('#re').textContent=er.message}sel.disabled=false})}
+/* ---- встановлення на телефон ---- */
+let deferred=null;
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+function instHint(){const el=$('#inst');if(standalone()){el.innerHTML='';return}let hid=false;try{hid=localStorage.getItem('bz-inst-hide')==='1'}catch(e){}if(hid)return;
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ el.innerHTML=`<div class="insta"><div><b>Встанови застосунок на телефон</b><br>${deferred?'Натисни «Встановити» — іконка BAZIUK з’явиться на робочому столі.':ios?'Safari → кнопка «Поділитися» ⬆️ → «На початковий екран».':'Меню браузера ⋮ → «Встановити застосунок» або «Додати на головний екран».'}</div><div class="row">${deferred?'<button class="btn" id="ib">Встановити</button>':''}<button class="btn gh" id="ix">Закрити</button></div></div>`;
+ if(deferred)$('#ib').onclick=async()=>{deferred.prompt();await deferred.userChoice;deferred=null;instHint()};
+ $('#ix').onclick=()=>{try{localStorage.setItem('bz-inst-hide','1')}catch(e){}el.innerHTML=''}}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;instHint()});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+instHint();
+boot();
+}
+</script></body></html>
