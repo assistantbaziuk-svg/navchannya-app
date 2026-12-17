@@ -186,15 +186,13 @@ function lesson(id){const l=S.lessons.find(x=>x.id==id);if(!l)return eng();
  const p=S.progress[id],vid=S.videos[id];
  app.innerHTML=`<div class="k">Урок ${l.id} з ${S.lessons.length} · ${GN[l.g]}</div><h1>${esc(l.t)}</h1><p class="lead">${esc(l.d)}</p>
  ${p&&p.ok?`<div class="note" style="margin:0 0 20px">Тест складено: найкращий результат ${p.best} з ${p.n}</div>`:''}
- <div class="step"><i>1</i><h2>Інструкція</h2></div>${l.s.map(sec).join('')}
- <div class="step"><i>2</i><h2>Відеоурок</h2></div><div class="vid" id="vbox">${vid?'<p class="empty"><span class="spin"></span>Завантаження відео…</p>':'<p class="empty">Відео до цього уроку ще не додано.</p>'}</div>
- <div class="step"><i>3</i><h2>Тест · ${l.nq} питань</h2></div><p style="color:var(--mut);margin-top:-6px">Одна правильна відповідь у кожному питанні. Щоб скласти — від ${Math.ceil(l.nq*S.pass)} правильних. Час тесту рахується від натискання «Почати тест».</p>
- <div id="tz"><button class="btn" id="st">Почати тест</button></div>`;
- $('#st').onclick=()=>test(l);
- if(vid)video(l.id)}
-async function test(l){const z=$('#tz');z.innerHTML='<p><span class="spin"></span>Готуємо питання…</p>';
+ <div class="step"><i>1</i><h2>Коротко</h2></div>${l.s.map(sec).join('')}
+ <div class="step"><i>2</i><h2>Відеоурок</h2></div><div class="vid" id="vbox">${vid?`<video controls playsinline preload="metadata" src="${esc(vid)}" title="Відеоурок ${l.id}"></video>`:'<p class="empty">Відео до цього уроку ще не додано.</p>'}</div>
+ <div id="tz" style="margin-top:20px;text-align:center"><button class="btn" id="st">Почати тест</button></div>`;
+ $('#st').onclick=()=>test(l)}
+async function test(l){const z=$('#tz');z.style.textAlign='left';z.innerHTML='<p><span class="spin"></span>Готуємо питання…</p>';
  let T;try{T=await api('apiStartTest',tok,l.id)}catch(e){z.innerHTML=`<div class="res no">${esc(e.message)}</div>`;return}
- z.innerHTML=`<form id="qf">${T.questions.map((x,i)=>`<fieldset class="q" style="margin:0 0 12px"><legend class="qt"><span class="qn">${i+1}.</span> ${esc(x.q)}</legend>${x.o.map((o,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}">${esc(o)}</label>`).join('')}</fieldset>`).join('')}
+ z.innerHTML=`<div class="step"><i>3</i><h2>Тест · ${T.questions.length} питань</h2></div><p style="color:var(--mut);margin-top:-6px">Одна правильна відповідь. Щоб скласти — від ${Math.ceil(T.questions.length*S.pass)} правильних.</p><form id="qf">${T.questions.map((x,i)=>`<fieldset class="q" style="margin:0 0 12px"><legend class="qt"><span class="qn">${i+1}.</span> ${esc(x.q)}</legend>${x.o.map((o,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}">${esc(o)}</label>`).join('')}</fieldset>`).join('')}
  <div id="rs"></div><button class="btn" type="submit">Здати тест</button></form>`;
  $('#qf').onsubmit=async e=>{e.preventDefault();const f=e.target,ans=T.questions.map((_,i)=>{const c=f.querySelector(`input[name=q${i}]:checked`);return c?+c.value:null});
   const miss=ans.filter(a=>a==null).length;if(miss){$('#rs').innerHTML=`<div class="res no">Дай відповідь на всі питання (без відповіді: ${miss}).</div>`;return}
@@ -210,12 +208,7 @@ async function test(l){const z=$('#tz');z.innerHTML='<p><span class="spin"></spa
   <div class="row" style="margin-top:14px">${R.ok&&nx?`<a class="btn" href="#" data-go="lesson-${nx.id}">Урок ${nx.id}: ${esc(nx.t)} →</a>`:''}<a class="btn gh" href="#" data-go="lesson-${l.id}">${R.ok?'До уроку':'Пройти ще раз'}</a><a class="btn gh" href="#" data-go="engraving">Усі уроки</a></div>`;
   $('#rs').scrollIntoView({behavior:'smooth',block:'start'})}}
 
-/* ---- відео: сервер віддає файл, телефон грає його як звичайне відео (працює і на iPhone) ---- */
-const VC={};
-async function video(id){const box=$('#vbox');try{
- if(!VC[id]){const b64=await api('apiVideo',tok,id);const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);VC[id]=URL.createObjectURL(new Blob([u],{type:'video/mp4'}))}
- if(box&&document.body.contains(box))box.innerHTML=`<video controls playsinline preload="auto" src="${VC[id]}" title="Відеоурок ${id}"></video>`}
- catch(e){if(box)box.innerHTML=`<p class="empty">Не вдалося завантажити відео: ${esc(e.message)}. Оновіть сторінку.</p>`}}
+/* ---- відео: файл з GitHub Pages, звичайний плеєр (працює і на iPhone) ---- */
 
 /* ---- мої результати ---- */
 async function mine(){crumbs([['Навчання BAZIUK','home'],['Мої результати']]);busy();
