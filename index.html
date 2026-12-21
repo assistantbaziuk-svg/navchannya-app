@@ -138,7 +138,8 @@ const nDone=()=>S.lessons.filter(l=>done(l.id)).length;
 function crumbs(a){$('#cr').innerHTML=a.map((x,i)=>(i?'<span class="sep">›</span>':'')+(x[1]?`<a href="#" data-go="${x[1]}">${esc(x[0])}</a>`:`<span>${esc(x[0])}</span>`)).join('')}
 function who(){$('#who').innerHTML=S?`<span>${esc(S.user.name)}${S.user.role!='стажер'?' · '+esc(S.user.role):''}</span><button data-go="mine">Мої результати</button>${can('journal')?'<button data-go="mentor">Журнал</button>':''}${can('roles')?'<button data-go="roles">Ролі</button>':''}<button data-go="logout">Вийти</button>`:''}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();go(a.dataset.go)});
-function go(v){window.scrollTo(0,0);
+let TESTING=false;
+function go(v){if(TESTING)return;window.scrollTo(0,0);
  if(v=='logout'){setTok(null);S=null;who();return auth()}
  if(!S)return auth();
  if(v=='mentor')return can('journal')?mentor():home();if(v=='roles')return can('roles')?roles():home();
@@ -188,24 +189,30 @@ function lesson(id){const l=S.lessons.find(x=>x.id==id);if(!l)return eng();
  ${p&&p.ok?`<div class="note" style="margin:0 0 20px">Тест складено: найкращий результат ${p.best} з ${p.n}</div>`:''}
  <div class="step"><i>1</i><h2>Коротко</h2></div>${l.s.map(sec).join('')}
  <div class="step"><i>2</i><h2>Відеоурок</h2></div><div class="vid" id="vbox">${vid?`<video controls playsinline preload="metadata" src="${esc(vid)}" title="Відеоурок ${l.id}"></video>`:'<p class="empty">Відео до цього уроку ще не додано.</p>'}</div>
- <div id="tz" style="margin-top:20px;text-align:center"><button class="btn" id="st">Почати тест</button></div>`;
+ <div id="tz" style="margin-top:20px;text-align:center"><button class="btn" id="st">Почати тест</button><p style="color:var(--mut);margin:10px 0 0;font-size:14px">Після початку тесту інструкція і відео будуть сховані до його завершення.</p></div>`;
  $('#st').onclick=()=>test(l)}
 async function test(l){const z=$('#tz');z.style.textAlign='left';z.innerHTML='<p><span class="spin"></span>Готуємо питання…</p>';
  let T;try{T=await api('apiStartTest',tok,l.id)}catch(e){z.innerHTML=`<div class="res no">${esc(e.message)}</div>`;return}
- z.innerHTML=`<div class="step"><i>3</i><h2>Тест · ${T.questions.length} питань</h2></div><p style="color:var(--mut);margin-top:-6px">Одна правильна відповідь. Щоб скласти — від ${Math.ceil(T.questions.length*S.pass)} правильних.</p><form id="qf">${T.questions.map((x,i)=>`<fieldset class="q" style="margin:0 0 12px"><legend class="qt"><span class="qn">${i+1}.</span> ${esc(x.q)}</legend>${x.o.map((o,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}">${esc(o)}</label>`).join('')}</fieldset>`).join('')}
+ /* тест — окремий екран: без інструкції, відео і навігації, доки тест не здано */
+ TESTING=true;window.scrollTo(0,0);crumbs([['Тест · урок '+l.id]]);$('#who').innerHTML='<span>Тест триває</span>';
+ app.innerHTML=`<div class="k">Урок ${l.id} · тест</div><h1>${esc(l.t)}</h1><div id="tz"></div>`;
+ const z2=$('#tz');z2.innerHTML=`<div class="step"><i>3</i><h2>Тест · ${T.questions.length} питань</h2></div><p style="color:var(--mut);margin-top:-6px">Одна правильна відповідь. Щоб скласти — від ${Math.ceil(T.questions.length*S.pass)} правильних.</p><form id="qf">${T.questions.map((x,i)=>`<fieldset class="q" style="margin:0 0 12px"><legend class="qt"><span class="qn">${i+1}.</span> ${esc(x.q)}</legend>${x.o.map((o,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}">${esc(o)}</label>`).join('')}</fieldset>`).join('')}
  <div id="rs"></div><button class="btn" type="submit">Здати тест</button></form>`;
+ window.onbeforeunload=()=>TESTING?'Тест ще не здано':undefined;
  $('#qf').onsubmit=async e=>{e.preventDefault();const f=e.target,ans=T.questions.map((_,i)=>{const c=f.querySelector(`input[name=q${i}]:checked`);return c?+c.value:null});
   const miss=ans.filter(a=>a==null).length;if(miss){$('#rs').innerHTML=`<div class="res no">Дай відповідь на всі питання (без відповіді: ${miss}).</div>`;return}
   const b=f.querySelector('button[type=submit]');b.disabled=true;b.textContent='Перевіряємо…';
   let R;try{R=await api('apiSubmit',tok,T.attempt,ans)}catch(er){$('#rs').innerHTML=`<div class="res no">${esc(er.message)}</div>`;b.disabled=false;b.textContent='Здати тест';return}
   f.querySelectorAll('input').forEach(i=>i.disabled=true);b.remove();
   const wn=new Set(R.wrong.map(w=>w.n-1));f.querySelectorAll('fieldset').forEach((fs,i)=>{const c=fs.querySelector('input:checked');if(c)c.parentElement.classList.add(wn.has(i)?'wrong':'right')});
+  TESTING=false;window.onbeforeunload=null;
   try{S=await api('apiState',tok)}catch(er){}
+  who();crumbs([['Навчання BAZIUK','home'],['Відділ гравіювання','engraving'],['Урок '+l.id,'lesson-'+l.id],['Результат тесту']]);
   const nx=S.lessons.find(x=>x.id==l.id+1);
   $('#rs').innerHTML=`<div class="res ${R.ok?'ok':'no'}"><div class="sc">${R.score} з ${R.n}</div>${R.ok?'Тест складено!'+(nx?' Наступний урок відкрито.':' Ти пройшов усі уроки відділу.'):'Тест не складено. Перечитай інструкцію, переглянь відео і спробуй ще раз.'}
   <p style="font-weight:600;color:var(--mut);margin:8px 0 0">Спроба ${R.tries} · час тесту ${esc(R.dur)} · результат надіслано наставнику</p></div>
   ${R.wrong.length?`<h3>Питання з помилкою — повтори ці теми:</h3>${R.wrong.map(w=>`<div class="wr">${w.n}. ${esc(w.q)}<span>Твоя відповідь: ${esc(w.chosen)}</span></div>`).join('')}`:''}
-  <div class="row" style="margin-top:14px">${R.ok&&nx?`<a class="btn" href="#" data-go="lesson-${nx.id}">Урок ${nx.id}: ${esc(nx.t)} →</a>`:''}<a class="btn gh" href="#" data-go="lesson-${l.id}">${R.ok?'До уроку':'Пройти ще раз'}</a><a class="btn gh" href="#" data-go="engraving">Усі уроки</a></div>`;
+  <div class="row" style="margin-top:14px">${R.ok&&nx?`<a class="btn" href="#" data-go="lesson-${nx.id}">Урок ${nx.id}: ${esc(nx.t)} →</a>`:''}<a class="btn gh" href="#" data-go="lesson-${l.id}">${R.ok?'До уроку':'Пройти ще раз'}</a><a class="btn gh" href="#" data-go="mine">Мої результати</a><a class="btn gh" href="#" data-go="engraving">Усі уроки</a></div>`;
   $('#rs').scrollIntoView({behavior:'smooth',block:'start'})}}
 
 /* ---- відео: файл з GitHub Pages, звичайний плеєр (працює і на iPhone) ---- */
